@@ -1,15 +1,19 @@
+@if(isNewTaskVisible) {
+    <app-new-task (close)="onCloseNewTask()" (add)="onCreateNewTask($event)"/>
+}
+
 <section id="tasks">
     <header>
         <h2>{{userName}}</h2>
         <menu>
-            <button>Add task</button>
+            <button (click)="onStartNewTask()">Add task</button>
         </menu>
     </header>
 
     <ul>
         @for (task of selectedUserTasks; track task.id) {
         <li>
-            <app-task />
+            <app-task [task]="task" (complete)="onTaskComplete($event)"/>
         </li>
         }
     </ul>

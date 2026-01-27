@@ -1,44 +1,49 @@
 import { Component, INJECTOR, Input } from '@angular/core';
 import { TaskComponent } from "./task/task.component";
 
+import { dummyTasks } from '../dummy-tasks';
+import { NewTaskComponent } from "./new-task/new-task.component";
+
+import { NewTask } from './new-task/new-task.model';
+
 @Component({
   selector: 'app-tasks',
   standalone: true,
-  imports: [TaskComponent],
+  imports: [TaskComponent, NewTaskComponent],
   templateUrl: './tasks.component.html',
   styleUrl: './tasks.component.css'
 })
 export class TasksComponent {
-  @Input({ required: true }) userName!: string;
-  @Input({ required: true}) selectedUserId!: string;
+  dTasks = dummyTasks;
 
-  dummyTasks = [
-    {
-      id: 't1',
-      userId: 'u1',
-      title: 'Master Angular',
-      summary:
-        'Learn all the basic and advanced features of Angular & how to apply them.',
-      dueDate: '2025-12-31',
-    },
-    {
-      id: 't2',
-      userId: 'u3',
-      title: 'Build first prototype',
-      summary: 'Build a first prototype of the online shop website',
-      dueDate: '2024-05-31',
-    },
-    {
-      id: 't3',
-      userId: 'u3',
-      title: 'Prepare issue template',
-      summary:
-        'Prepare and describe an issue template which will help with project management',
-      dueDate: '2024-06-15',
-    },
-  ];
+  @Input({ required: true }) userName!: string;
+  @Input({ required: true }) selectedUserId!: string;
+
+  isNewTaskVisible = false;
 
   get selectedUserTasks() {
-    return this.dummyTasks.filter((task) => task.userId === this.selectedUserId);
+    return this.dTasks.filter((task) => task.userId === this.selectedUserId);
+  }
+
+  onTaskComplete(id: string) {
+    this.dTasks = this.dTasks.filter((task) => task.id !== id);
+  }
+
+  onStartNewTask() {
+    this.isNewTaskVisible = true;
+  }
+  onCloseNewTask() {
+    this.isNewTaskVisible = false;
+  }
+
+  onCreateNewTask(taskData: NewTask) {
+    this.isNewTaskVisible = false;
+    this.dTasks.push( { 
+      id: 't' + this.dTasks.length + 1,
+      userId: this.selectedUserId,
+      title: taskData.title,
+      dueDate: taskData.date,
+      summary: taskData.summary
+    })
   }
 }
