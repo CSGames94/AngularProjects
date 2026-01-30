@@ -1,11 +1,5 @@
-export class NewTask {
+export interface TaskData {
     title: string;
     summary: string;
-    date: string
-
-    constructor(title: string, summary: string, date: string) {
-        this.title = title;
-        this.summary = summary;
-        this.date = date;
-    }
+    date: string;
 }

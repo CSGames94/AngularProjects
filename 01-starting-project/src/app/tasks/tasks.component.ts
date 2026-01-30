@@ -1,10 +1,10 @@
 import { Component, INJECTOR, Input } from '@angular/core';
 import { TaskComponent } from "./task/task.component";
 
-import { dummyTasks } from '../dummy-tasks';
 import { NewTaskComponent } from "./new-task/new-task.component";
+import { TasksService } from './tasks.service';
+import { TaskData } from './new-task/new-task.model';
 
-import { NewTask } from './new-task/new-task.model';
 
 @Component({
   selector: 'app-tasks',
@@ -14,21 +14,20 @@ import { NewTask } from './new-task/new-task.model';
   styleUrl: './tasks.component.css'
 })
 export class TasksComponent {
-  dTasks = dummyTasks;
-
   @Input({ required: true }) userName!: string;
   @Input({ required: true }) selectedUserId!: string;
 
   isNewTaskVisible = false;
 
-  get selectedUserTasks() {
-    return this.dTasks.filter((task) => task.userId === this.selectedUserId);
+  constructor(private taskService: TasksService) { }
+
+  getSelectedUserTasks() {
+    return this.taskService.getUserTasks(this.selectedUserId);
   }
 
-  onTaskComplete(id: string) {
-    this.dTasks = this.dTasks.filter((task) => task.id !== id);
+  onTaskComplete(taskId: string) {
+    this.taskService.deleteTask(taskId);
   }
-
   onStartNewTask() {
     this.isNewTaskVisible = true;
   }
@@ -36,14 +35,4 @@ export class TasksComponent {
     this.isNewTaskVisible = false;
   }
 
-  onCreateNewTask(taskData: NewTask) {
-    this.isNewTaskVisible = false;
-    this.dTasks.push( { 
-      id: 't' + this.dTasks.length + 1,
-      userId: this.selectedUserId,
-      title: taskData.title,
-      dueDate: taskData.date,
-      summary: taskData.summary
-    })
-  }
 }
