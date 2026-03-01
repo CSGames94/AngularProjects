@@ -4,4 +4,8 @@
   <hr />
 
   <app-auth />
+  <p *appAuth="'admin'" class="protected-content admin">Only admin users can see this content.</p>
+  <p *appAuth="'user'" class="protected-content unauthenticated">Regular users can see this content.</p>
+  <p *appAuth="'guest'" class="protected-content authenticated">Guest users can see this content.</p>
+  
 </main>
